@@ -38,8 +38,7 @@ server.use(
         formAction: ["'self'"],
         frameAncestors: ["'none'"],
         scriptSrc: ["'self'", "https://cdn.nav.no"],
-        // 'unsafe-inline' required while styled-components injects inline styles.
-        styleSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'"],
         fontSrc: ["'self'", "https://cdn.nav.no"],
         imgSrc: ["'self'", "data:"],
         connectSrc: [
