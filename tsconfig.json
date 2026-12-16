@@ -6,28 +6,28 @@
         "tags": ["styled", "css", "sty"]
       }
     ],
-    "baseUrl": ".",
+    "module": "ESNext",
     "target": "ES2019",
     "lib": ["es2019", "dom"],
+    "sourceMap": true,
     "allowJs": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "module": "ESNext",
+    "jsx": "react-jsx",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "resolveJsonModule": true,
-    "jsx": "react",
     "outDir": "./dist",
     "paths": {
       "@/*": ["./src/*"]
     },
-    "sourceMap": true,
+    "strict": true,
     "noImplicitAny": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
     "types": ["vite/client"]
-  }
+  },
+  "exclude": ["node_modules", "build", "dist", "dist-server"]
 }
