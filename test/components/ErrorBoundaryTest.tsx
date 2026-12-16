@@ -25,6 +25,7 @@ describe("ErrorBoundary", () => {
       <ErrorBoundary>
         <ThrowingComponent />
       </ErrorBoundary>,
+      { onCaughtError: () => {} },
     );
 
     const alert = screen.getByRole("alert");
