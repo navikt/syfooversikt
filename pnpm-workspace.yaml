@@ -2,7 +2,6 @@ allowBuilds:
   core-js: true
   esbuild: true
   msw: true
-  styled-components: true
 minimumReleaseAge: 4320 # 3 days
 ignoreScripts: true
 savePrefix: ''

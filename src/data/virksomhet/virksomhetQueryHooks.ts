@@ -1,32 +1,45 @@
-import {
-  EregOrganisasjonResponseDTO,
-  getVirksomhetsnavn,
-} from "@/data/virksomhet/EregVirksomhetsnavn";
+import { EregOrganisasjonResponseDTO } from "@/data/virksomhet/EregOrganisasjonResponseDTO.ts";
 import { EREG_ROOT } from "@/apiConstants";
 import { minutesToMillis } from "@/utils/timeUtils";
 import { useQueries } from "@tanstack/react-query";
 import { get } from "@/api/axios";
 
 export const virksomhetQueryKeys = {
-  virksomhet: (virksomhetsnummer: string) => ["virksomhet", virksomhetsnummer],
+  virksomhet: (virksomhetsnummer: string, inkluderHierarki = false) => [
+    "virksomhet",
+    virksomhetsnummer,
+    inkluderHierarki,
+  ],
 };
 
-export const useVirksomheterQueries = (virksomhetnumre: string[]) => {
-  const queries = virksomhetnumre.map((nummer: string) => {
-    const fetchVirksomhet = () =>
-      get<EregOrganisasjonResponseDTO>(`${EREG_ROOT}/organisasjon/${nummer}`);
-    return {
-      queryKey: virksomhetQueryKeys.virksomhet(nummer),
-      queryFn: fetchVirksomhet,
+function fetchVirksomhet(virksomhetsnummer: string, inkluderHierarki: boolean) {
+  const hierarchyQuery = inkluderHierarki ? "?inkluderHierarki=true" : "";
+  return get<EregOrganisasjonResponseDTO>(
+    `${EREG_ROOT}/organisasjon/${virksomhetsnummer}${hierarchyQuery}`,
+  );
+}
+
+export function useVirksomheterQueries(
+  virksomhetnumre: string[],
+  inkluderHierarki = false,
+) {
+  const virksomhetsnummerList = Array.from(new Set(virksomhetnumre)).filter(
+    (nummer) => nummer !== undefined && nummer !== null && nummer !== "",
+  );
+
+  return useQueries({
+    queries: virksomhetsnummerList.map((nummer) => ({
+      queryKey: virksomhetQueryKeys.virksomhet(nummer, inkluderHierarki),
+      queryFn: () => fetchVirksomhet(nummer, inkluderHierarki),
       enabled: !!nummer,
       staleTime: minutesToMillis(60 * 12),
-    };
+    })),
+    combine: (queries) => ({
+      data: queries
+        .map((query) => query.data)
+        .filter((data) => data !== undefined),
+      isPending: queries.some((query) => query.isPending),
+      isError: queries.some((query) => query.isError),
+    }),
   });
-
-  return useQueries({ queries }).map((query) => {
-    if (query.isLoading) {
-      return "Henter...";
-    }
-    return query.data && getVirksomhetsnavn(query.data);
-  });
-};
+}

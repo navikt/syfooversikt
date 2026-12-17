@@ -8,6 +8,7 @@ import { stubPersonregister } from "../stubs/stubPersonregister";
 import { stubAktivVeileder } from "../stubs/stubAktivVeileder";
 import { stubModiaContext } from "../stubs/stubModiaContext";
 import { stubVeiledere } from "../stubs/stubVeiledere";
+import { stubTildelOppfolgingsenhet } from "../stubs/stubTildelOppfolgingsenhet";
 import { aktivEnhetMock } from "@/mocks/data/aktivEnhetMock";
 import { FilterProvider } from "@/context/filters/FilterContext";
 import {
@@ -52,6 +53,8 @@ function renderOversikten(notifications: Notification[] = []) {
 describe("OversiktContainer", () => {
   beforeEach(() => {
     queryClient = getQueryClientWithMockdata();
+    stubTildelOppfolgingsenhet();
+    stubPersonregister();
   });
 
   afterEach(() => {
@@ -60,7 +63,6 @@ describe("OversiktContainer", () => {
 
   it("Skal vise notifikasjon ved feilende apikall", async () => {
     stubPersonoversikt();
-    stubPersonregister();
     stubAktivVeileder();
     stubModiaContext();
     stubVeiledere();
@@ -128,7 +130,7 @@ describe("OversiktContainer", () => {
       expect(table).to.exist;
 
       const kartleggingssporsmalCheckbox = screen.getByRole("checkbox", {
-        name: /Kartleggingsspørsmål/,
+        name: /Vurder tidlig oppfølging/,
         checked: false,
       });
 
